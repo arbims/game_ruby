@@ -1,15 +1,15 @@
 require 'ruby2d'
 
-FRAME = 8
+FRAME = 5
 RECT_SIZE = 40
 rectX = FRAME
 rectY = -FRAME
 BAR_SPEED = 10
-GRID_COLS = 10
-GRID_ROWS = 6
-TARGET_SIZE = 50
+GRID_COLS = 16
+GRID_ROWS = 8
+TARGET_SIZE = 30
 TARGET_SPACING = 10
-TARGET_OFFSET_Y = 50
+TARGET_OFFSET_Y = 30
 ROW_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
 
 set title: "Bouncing Rectangle"
@@ -33,9 +33,9 @@ GRID_COLS.times do |col|
     end
 end
 
-bar = Rectangle.new(x: 100, y: 500, width: 100, height: 20, color: 'blue')
+bar = Rectangle.new(x: 100, y: 540, width: 100, height: 20, color: 'blue')
 
-rect = Square.new(x: bar.x + bar.width / 2 - RECT_SIZE / 2, y: bar.y - RECT_SIZE - 10, size: RECT_SIZE, color: 'red')
+rect = Square.new(x: bar.x + bar.width / 2 - RECT_SIZE / 2, y: bar.y - RECT_SIZE - 2, size: RECT_SIZE, color: 'red')
 
 win_text = Text.new(
     '',
@@ -93,7 +93,7 @@ update do
             win_text.x = (Window.width - win_text.width) / 2.0
         else
             rect.x = bar.x + bar.width / 2 - RECT_SIZE / 2
-            rect.y = bar.y - RECT_SIZE - 10
+            rect.y = bar.y - RECT_SIZE - 2
             rectX = FRAME
             rectY = -FRAME
             started = false
